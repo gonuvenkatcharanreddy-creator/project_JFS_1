@@ -1,0 +1,28 @@
+// FoodItemController.java
+package com.example.foodorderbackend.controller;
+
+import org.springframework.web.bind.annotation.*;
+import com.example.foodorderbackend.model.FoodItem;
+import com.example.foodorderbackend.repository.FoodItemRepository;
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/fooditems")
+@CrossOrigin(origins = "http://localhost:3000")
+public class FoodItemController {
+    private final FoodItemRepository repository;
+
+    public FoodItemController(FoodItemRepository repository) {
+        this.repository = repository;
+    }
+
+    @GetMapping
+    public List<FoodItem> getAllFoodItems() {
+        return repository.findAll();
+    }
+
+    @PostMapping
+    public FoodItem addFoodItem(@RequestBody FoodItem item) {
+        return repository.save(item);
+    }
+}

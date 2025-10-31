@@ -1,0 +1,7 @@
+// FoodItemRepository.java
+package com.example.foodorderbackend.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import com.example.foodorderbackend.model.FoodItem;
+
+public interface FoodItemRepository extends JpaRepository<FoodItem, Long> {}

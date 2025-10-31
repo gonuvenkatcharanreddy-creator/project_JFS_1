@@ -1,0 +1,47 @@
+// App.js
+import React, { useEffect, useState } from "react";
+
+function App() {
+  const [menu, setMenu] = useState([]);
+  const [cart, setCart] = useState([]);
+
+  // Fetch food items from backend
+  useEffect(() => {
+    fetch("http://localhost:8080/api/fooditems")
+      .then((res) => res.json())
+      .then((data) => setMenu(data))
+      .catch((err) => console.error(err));
+  }, []);
+
+  const addToCart = (item) => {
+    setCart([...cart, item]);
+  };
+
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+  return (
+    <div style={{ padding: 20 }}>
+      <h1>Food Menu</h1>
+      <ul>
+        {menu.map((item) => (
+          <li key={item.id}>
+            {item.name} - ${item.price.toFixed(2)}{" "}
+            <button onClick={() => addToCart(item)}>Add to Cart</button>
+          </li>
+        ))}
+      </ul>
+
+      <h2>Cart</h2>
+      <ul>
+        {cart.map((item, idx) => (
+          <li key={idx}>
+            {item.name} - ${item.price.toFixed(2)}
+          </li>
+        ))}
+      </ul>
+      <h3>Total: ${total.toFixed(2)}</h3>
+    </div>
+  );
+}
+
+export default App;
